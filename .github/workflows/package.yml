@@ -58,7 +58,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: package-${{ github.ref }}-${{ inputs.os }}-${{ inputs.page_size }}-prebuilt
+  group: package-${{ github.ref }}-${{ inputs.os }}-${{ inputs.page_size }}-prebuilt2
   cancel-in-progress: true
 
 jobs:
@@ -216,8 +216,11 @@ jobs:
           chmod +x micromamba
           ./micromamba create -y -p "$PWD/tb-env" -c conda-forge \
             cmake ninja dtc glslang bison zstd openssl unifdef pkg-config lld llvm-tools
+          export PATH="$PWD/tb-env/bin:$HOME/.cargo/bin:$PATH"
           echo "$PWD/tb-env/bin" >> "$GITHUB_PATH"
-          brew install mtools rustup blacktop/tap/ipsw
+          brew install mtools rustup
+          curl -sSL --retry 3 -o ipsw.tgz "https://github.com/blacktop/ipsw/releases/download/v3.1.763/ipsw_3.1.763_macOS_x86_64.tar.gz"
+          tar -xzf ipsw.tgz -C "$PWD/tb-env/bin"
           {
             echo "$HOME/.cargo/bin"
           } >> "$GITHUB_PATH"
