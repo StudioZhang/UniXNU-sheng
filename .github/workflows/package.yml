@@ -63,7 +63,7 @@ permissions:
 
 concurrency:
   group: package-${{ github.ref }}-${{ inputs.os }}-${{ inputs.page_size }}-arm64-${{ inputs.lane }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   package:
