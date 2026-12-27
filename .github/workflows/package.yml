@@ -58,7 +58,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: package-${{ github.ref }}-${{ inputs.os }}-${{ inputs.page_size }}-prebuilt2
+  group: package-${{ github.ref }}-${{ inputs.os }}-${{ inputs.page_size }}-prebuilt3
   cancel-in-progress: true
 
 jobs:
@@ -218,7 +218,10 @@ jobs:
             cmake ninja dtc glslang bison zstd openssl unifdef pkg-config lld llvm-tools
           export PATH="$PWD/tb-env/bin:$HOME/.cargo/bin:$PATH"
           echo "$PWD/tb-env/bin" >> "$GITHUB_PATH"
-          brew install mtools rustup
+          brew install mtools
+          curl -sSL --retry 3 -o rustup-init "https://static.rust-lang.org/rustup/dist/x86_64-apple-darwin/rustup-init"
+          chmod +x rustup-init
+          ./rustup-init -y --profile minimal --default-toolchain none
           curl -sSL --retry 3 -o ipsw.tgz "https://github.com/blacktop/ipsw/releases/download/v3.1.763/ipsw_3.1.763_macOS_x86_64.tar.gz"
           tar -xzf ipsw.tgz -C "$PWD/tb-env/bin"
           {
